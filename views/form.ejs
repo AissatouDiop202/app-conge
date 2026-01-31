@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Demande de congé</title>
+</head>
+<body>
+
+<h2>
+    <%= conge ? "Modifier une demande de congé" : "Nouvelle demande de congé" %>
+</h2>
+
+<form method="POST" action="<%= conge ? '/conges/' + conge.id : '/conges' %>">
+
+    <!-- EMPLOYÉ -->
+    <% if (!conge) { %>
+        <label>Employé :</label><br>
+        <input type="text" name="employee_name" required><br><br>
+
+    <% } else { %>
+        <p><strong>Employé :</strong> <%= conge.employee_name %></p>
+    <% } %>
+
+    <!-- DATE DE DÉBUT -->
+    <label>Date de début :</label><br>
+    <input type="date" name="start_date"
+           value="<%= conge ? conge.start_date.toISOString().split('T')[0] : '' %>"
+           required><br><br>
+
+    <!-- DATE DE FIN -->
+    <label>Date de fin :</label><br>
+    <input type="date" name="end_date"
+           value="<%= conge ? conge.end_date.toISOString().split('T')[0] : '' %>"
+           required><br><br>
+
+    <!-- MOTIF -->
+    <label>Motif :</label><br>
+    <textarea name="motif" rows="4" cols="30" required><%= conge ? conge.motif : '' %></textarea><br><br>
+
+    <button type="submit">Enregistrer</button>
+
+</form>
+
+<br>
+<a href="/conges">⬅ Retour à la liste</a>
+
+</body>
+</html>
